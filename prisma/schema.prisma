@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String   @default("Administrator")
+  createdAt    DateTime @default(now())
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  image       String?
+  sortOrder   Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Product {
+  id               String    @id @default(cuid())
+  name             String
+  slug             String    @unique
+  categoryId       String?
+  category         Category? @relation(fields: [categoryId], references: [id])
+  mainImage        String?
+  galleryImages    String[]  @default([])
+  shortDescription String?
+  detailedDescription String?
+  material         String?
+  size             String?
+  colorOptions     String?
+  moq              String?
+  packaging        String?
+  customLogoOption String?
+  deliveryTime     String?
+  advantages       String[]  @default([])
+  seoTitle         String?
+  seoDescription   String?
+  isHot            Boolean   @default(false)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  country   String?
+  product   String?
+  message   String
+  status    String   @default("New")
+  createdAt DateTime @default(now())
+}
+
+model SiteContent {
+  id          String   @id @default("site")
+  heroTitle   String
+  heroSubtitle String
+  companyName String
+  contactPerson String
+  phone       String
+  email       String
+  location    String
+  whatsapp    String
+  aboutText   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Article {
+  id             String   @id @default(cuid())
+  title          String
+  slug           String   @unique
+  excerpt        String?
+  content        String
+  seoTitle       String?
+  seoDescription String?
+  published      Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
